@@ -182,3 +182,12 @@
     border-right-color: var(--border);
   }
 }
+
+.card {
+  background: var(--bg);
+  border: 1px solid gold;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 32px;
+  margin: 12px;
+}

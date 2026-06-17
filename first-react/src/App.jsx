@@ -4,9 +4,20 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 import Counter from './Counter'
+import User from './User'
+import { Suspense } from 'react'
+import Friend from './Friend'
+
+const fetchUser = fetch('https://jsonplaceholder.typicode.com/users')
+  .then(res => res.json())
+
+const fetchFriend = async () => {
+  const res = await fetch('https://jsonplaceholder.typicode.com/users');
+  return res.json();
+}
 
 function App() {
-  
+  const friendPromise = fetchFriend();
   function handleClick() {
     alert('Button clicked!')
   }
@@ -27,9 +38,16 @@ function App() {
     <>  
         <div>
           <h1>Get started</h1>
+
+          <Suspense fallback={<h3>Loading...</h3>}>
+            <User fetchUser={fetchUser}></User>
+          </Suspense>
+
+          <Suspense fallback={<h3>Loading...</h3>}>
+            <Friend friendPromise={friendPromise}></Friend>
+          </Suspense>
+
           <Counter></Counter>
-
-
 
           <button onClick={handleClick}>Click me</button>
           <button onClick={handleClick2}>Click me too</button>
