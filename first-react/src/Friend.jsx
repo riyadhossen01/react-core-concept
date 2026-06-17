@@ -1,11 +1,13 @@
-import { use } from "react";
+export default function Friend({ friend }) {
 
-export default function Friend({friendPromise}) {
-    const friend = use (friendPromise);
+    const { name, email, username, phone, company } = friend;
     return (
         <div className="card">
-            <h3>Friend Name : {friend.name}</h3>
-            <h3>Friend Age : {friend.age}</h3>
+            <h3 className="card">Name: {name}</h3>
+            <p>Email: {email}</p>
+            <p>Username: {username}</p>
+            <p>Phone: {phone}</p>
+            <p>Company: {company.name}</p>
         </div>
     )
 }

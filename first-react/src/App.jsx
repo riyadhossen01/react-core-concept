@@ -6,7 +6,7 @@ import './App.css'
 import Counter from './Counter'
 import User from './User'
 import { Suspense } from 'react'
-import Friend from './Friend'
+import Friend from './Friends'
 
 const fetchUser = fetch('https://jsonplaceholder.typicode.com/users')
   .then(res => res.json())
@@ -43,7 +43,7 @@ function App() {
             <User fetchUser={fetchUser}></User>
           </Suspense>
 
-          <Suspense fallback={<h3>Loading...</h3>}>
+          <Suspense fallback={<h3>Friends List Loading...</h3>}>
             <Friend friendPromise={friendPromise}></Friend>
           </Suspense>
 
